@@ -6,6 +6,7 @@ const quickLinks: Array<{ label: string; href: string; external?: boolean }> = [
   { label: "Gallery", href: "/gallery" },
   { label: "Events", href: "/#events" },
   { label: "Vendors", href: "/vendors" },
+  { label: "Antiques in Moore on AntiqueAtlas", href: "https://antiquestoreatlas.com/best/oklahoma/", external: true },
 ];
 
 const socialLinks = [
