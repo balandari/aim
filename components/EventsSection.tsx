@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   defaultHours,
   getUpcomingEvents,
@@ -65,16 +66,33 @@ export default function EventsSection() {
                   >
                     <div className="flex flex-col lg:flex-row">
                       {event.flyerImage && (
-                        <div className="relative lg:w-[340px] xl:w-[380px] flex-shrink-0">
-                          <div className="relative w-full aspect-[2/3] lg:aspect-auto lg:h-full">
+                        <div className="relative lg:w-[400px] xl:w-[460px] flex-shrink-0 self-start">
+                          {event.flyerWidth && event.flyerHeight ? (
                             <Image
                               src={event.flyerImage}
-                              alt={`${event.title} - ${month} ${day} flyer`}
-                              fill
-                              className="object-cover object-top"
-                              sizes="(max-width: 1024px) 100vw, 380px"
+                              alt={
+                                event.flyerAlt ??
+                                `${event.title} - ${month} ${day} flyer`
+                              }
+                              width={event.flyerWidth}
+                              height={event.flyerHeight}
+                              className="block w-full h-auto"
+                              sizes="(max-width: 1024px) 100vw, 460px"
                             />
-                          </div>
+                          ) : (
+                            <div className="relative w-full aspect-[2/3] lg:aspect-auto lg:h-full">
+                              <Image
+                                src={event.flyerImage}
+                                alt={
+                                  event.flyerAlt ??
+                                  `${event.title} - ${month} ${day} flyer`
+                                }
+                                fill
+                                className="object-cover object-top"
+                                sizes="(max-width: 1024px) 100vw, 380px"
+                              />
+                            </div>
+                          )}
                         </div>
                       )}
 
@@ -84,20 +102,23 @@ export default function EventsSection() {
                             Featured Event
                           </span>
                           {event.weatherNote && (
-                            <span className="inline-block bg-amber-900/20 text-amber-400 text-xs font-sans font-medium tracking-wide px-3 py-1.5 rounded-sm border border-amber-700/30">
-                              Weather: {event.weatherNote}
+                            <span className="inline-block bg-amber-900/20 text-amber-800 dark:text-amber-400 text-xs font-sans font-medium tracking-wide px-3 py-1.5 rounded-sm border border-amber-700/30">
+                              {event.weatherNote}
                             </span>
                           )}
                         </div>
 
-                        <div className="flex items-baseline gap-3 mb-5">
+                        <time
+                          dateTime={event.date}
+                          className="flex items-baseline gap-3 mb-5"
+                        >
                           <span className="font-display text-cream-50 text-4xl md:text-5xl leading-none tracking-wide">
                             {month} {day}
                           </span>
                           <span className="text-stone-400 font-sans text-lg">
                             {weekday}
                           </span>
-                        </div>
+                        </time>
 
                         <h3 className="font-serif font-bold text-cream-50 text-2xl md:text-3xl">
                           {event.title}
@@ -132,6 +153,24 @@ export default function EventsSection() {
                           </span>
                         </div>
 
+                        {event.flyerImage && (
+                          <a
+                            href={event.flyerImage}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-5 inline-block text-brass font-sans text-sm underline underline-offset-4 hover:text-cream-50"
+                          >
+                            View full-size flyer
+                          </a>
+                        )}
+
+                        <Link
+                          href="/events"
+                          className="mt-3 block w-fit text-brass font-sans text-sm font-semibold underline underline-offset-4 hover:text-cream-50"
+                        >
+                          See all event flyers on the Events page
+                        </Link>
+
                         {event.vendorInfo && (
                           <div className="mt-8 bg-stone-800/60 border border-brass/15 rounded-sm p-5">
                             <h4 className="text-brass font-sans font-semibold text-sm uppercase tracking-[0.15em] mb-2 flex items-center gap-2">
@@ -145,6 +184,51 @@ export default function EventsSection() {
                         )}
                       </div>
                     </div>
+
+                    {event.companion && (
+                      <div className="border-t border-brass/15 bg-stone-950/40 p-5 md:p-8 lg:p-10">
+                        <div className="flex flex-col sm:flex-row gap-6 md:gap-10">
+                          <div className="w-full sm:w-[260px] md:w-[300px] flex-shrink-0 self-start">
+                            <Image
+                              src={event.companion.image}
+                              alt={event.companion.imageAlt}
+                              width={event.companion.imageWidth}
+                              height={event.companion.imageHeight}
+                              className="block w-full h-auto rounded-sm"
+                              sizes="(max-width: 640px) 100vw, 300px"
+                            />
+                          </div>
+                          <div className="flex-1">
+                            <span className="text-brass text-xs font-sans font-semibold tracking-[0.15em] uppercase">
+                              Also This October
+                            </span>
+                            <h4 className="mt-3 font-serif font-bold text-cream-50 text-xl md:text-2xl">
+                              {event.companion.title}
+                            </h4>
+                            <p className="mt-3 text-cream-300/80 font-sans text-base leading-relaxed max-w-xl">
+                              {event.companion.description}
+                            </p>
+                            {event.companion.details?.map((d) => (
+                              <p
+                                key={d}
+                                className="mt-4 flex items-center gap-1.5 text-sm font-sans text-stone-400"
+                              >
+                                <ClockIcon />
+                                {d}
+                              </p>
+                            ))}
+                            <a
+                              href={event.companion.image}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-5 inline-block text-brass font-sans text-sm underline underline-offset-4 hover:text-cream-50"
+                            >
+                              View full-size anniversary flyer
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </article>
                 );
               }
