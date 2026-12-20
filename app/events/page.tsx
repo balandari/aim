@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import VisitInfo from "@/components/VisitInfo";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { defaultHours, events, getUpcomingEvents } from "@/data/events";
+import { events, getUpcomingEvents } from "@/data/events";
 import {
   OCTOBER_3_EVENT_ID,
   getOctober3Flyers,
@@ -170,28 +170,12 @@ export default function EventsPage() {
             </div>
           </section>
         ) : (
-          <section className="pb-24 md:pb-32">
-            <div className="max-w-3xl mx-auto px-6 md:px-10">
-              <article className="bg-stone-900/70 border border-brass/15 rounded-sm shadow-lg shadow-black/20 p-8 md:p-10 text-center">
-                <h2 className="font-serif font-bold text-cream-50 text-2xl md:text-3xl">
-                  No Upcoming Events Right Now
-                </h2>
-                <p className="mt-4 text-cream-300/80 font-sans text-base md:text-lg leading-relaxed">
-                  The store is open every weekend with fresh vendor finds
-                  inside.
-                </p>
-                <p className="mt-4 text-sm font-sans text-stone-400">
-                  Saturday &amp; Sunday: {defaultHours.weekend}
-                </p>
-                <Link
-                  href="/"
-                  className="mt-6 inline-block text-brass font-sans text-sm underline underline-offset-4 hover:text-cream-50"
-                >
-                  Back to the homepage
-                </Link>
-              </article>
-            </div>
-          </section>
+          <div className="px-6 pb-24 md:px-10 md:pb-32">
+            <p className="mb-8 text-center font-sans text-lg text-cream-100">
+              No special events are scheduled. The indoor shop is open every weekend.
+            </p>
+            <VisitInfo />
+          </div>
         )}
       </main>
       <Footer />

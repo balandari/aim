@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { defaultHours } from "@/data/events";
 
 function OrnamentDivider({ className = "", wide = false }: { className?: string; wide?: boolean }) {
   return (
@@ -80,11 +81,11 @@ export default function Hero() {
 
               {/* Tagline */}
               <p className="text-cream-200/90 font-serif italic text-lg md:text-xl tracking-wide">
-                Curated Vintage &amp; Collectibles Since 2024
+                Saturday &amp; Sunday · {defaultHours.weekend} · Free admission
               </p>
 
               {/* CTAs */}
-              <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <div className="mt-6 flex flex-wrap justify-center gap-3 md:mt-10">
                 <Link
                   href="/gallery"
                   className="inline-flex items-center px-8 py-3.5 bg-brass text-stone-950 font-sans font-semibold text-sm tracking-[0.15em] uppercase rounded-sm hover:bg-brass-light transition-all duration-300 ease-gentle shadow-lg shadow-brass/20"
@@ -92,10 +93,10 @@ export default function Hero() {
                   Browse Collection
                 </Link>
                 <a
-                  href="#events"
+                  href="#visit"
                   className="inline-flex items-center px-8 py-3.5 border border-cream-200/30 text-cream-100 font-sans font-semibold text-sm tracking-[0.15em] uppercase rounded-sm hover:border-brass/50 hover:text-brass transition-all duration-300 ease-gentle backdrop-blur-sm"
                 >
-                  Events &amp; Hours
+                  Plan Your Visit
                 </a>
               </div>
             </div>
@@ -104,7 +105,7 @@ export default function Hero() {
 
         {/* Bottom fade — always dark so it blends with the hero overlay in both themes */}
         <div className="always-dark">
-          <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-stone-900 to-transparent rounded-b-2xl" />
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-stone-900 to-transparent rounded-b-2xl" />
         </div>
       </div>
     </section>

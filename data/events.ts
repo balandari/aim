@@ -62,13 +62,6 @@ export const events: AIMEvent[] = [
   },
 ];
 
-export const seasonalEventUpdate = {
-  title: "Outdoor Markets Return This Fall",
-  description:
-    "Our outdoor pop-up markets are taking a summer pause and are planned to return when cooler weather does. Until then, the store is open every weekend with fresh vendor finds inside.",
-  note: "Next outdoor market planned when cooler weather returns.",
-};
-
 export const defaultHours = {
   weekend: "9 AM - 5 PM",
 };

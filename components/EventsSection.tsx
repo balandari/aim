@@ -1,10 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  defaultHours,
-  getUpcomingEvents,
-  seasonalEventUpdate,
-} from "@/data/events";
+import { getUpcomingEvents } from "@/data/events";
+import VisitInfo from "./VisitInfo";
 
 function SectionOrnament({ className = "" }: { className?: string }) {
   return (
@@ -36,18 +33,20 @@ export default function EventsSection() {
   return (
     <section id="events" className="py-20 md:py-28 bg-stone-950">
       <div className="max-w-7xl mx-auto px-6 md:px-10">
-        <div className="mb-14 md:mb-18 text-center">
-          <span className="text-brass text-xs font-sans font-semibold tracking-[0.25em] uppercase">
-            What&apos;s Happening
-          </span>
-          <h2 className="mt-4 font-display text-cream-50 text-4xl md:text-5xl tracking-wide">
-            {upcoming.length > 0 ? "Upcoming Events" : "Events & Updates"}
-          </h2>
-          <SectionOrnament className="mt-5 justify-center" />
-        </div>
+        {upcoming.length > 0 && (
+          <div className="mb-14 md:mb-18 text-center">
+            <span className="text-brass text-xs font-sans font-semibold tracking-[0.25em] uppercase">
+              What&apos;s Happening
+            </span>
+            <h2 className="mt-4 font-display text-cream-50 text-4xl md:text-5xl tracking-wide">
+              Upcoming Events
+            </h2>
+            <SectionOrnament className="mt-5 justify-center" />
+          </div>
+        )}
 
-        {upcoming.length > 0 ? (
-          <div className="grid gap-8 md:gap-10">
+        {upcoming.length > 0 && (
+          <div className="mb-14 grid gap-8 md:gap-10">
             {upcoming.map((event) => {
               const eventDate = new Date(event.date + "T12:00:00");
               const month = eventDate.toLocaleDateString("en-US", {
@@ -270,41 +269,8 @@ export default function EventsSection() {
               );
             })}
           </div>
-        ) : (
-          <article className="relative overflow-hidden bg-stone-900/70 border border-brass/15 rounded-sm shadow-lg shadow-black/20 max-w-3xl mx-auto">
-            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brass/40 to-transparent" />
-            <div className="p-8 md:p-10 text-center">
-              <span className="inline-flex items-center justify-center bg-brass/10 text-brass border border-brass/20 rounded-sm px-3 py-1.5 font-sans text-xs font-semibold uppercase tracking-[0.18em]">
-                Seasonal Update
-              </span>
-              <h3 className="mt-5 font-serif font-bold text-cream-50 text-2xl md:text-3xl">
-                {seasonalEventUpdate.title}
-              </h3>
-              <p className="mt-4 text-cream-300/80 font-sans text-base md:text-lg leading-relaxed">
-                {seasonalEventUpdate.description}
-              </p>
-              <div className="mt-7 grid gap-3 sm:grid-cols-2 text-left">
-                <div className="bg-stone-950/45 border border-stone-800 rounded-sm p-4">
-                  <p className="text-brass font-sans text-xs font-semibold uppercase tracking-[0.16em]">
-                    Outdoor Market
-                  </p>
-                  <p className="mt-2 text-cream-200/80 font-sans text-sm leading-relaxed">
-                    {seasonalEventUpdate.note}
-                  </p>
-                </div>
-                <div className="bg-stone-950/45 border border-stone-800 rounded-sm p-4">
-                  <p className="text-brass font-sans text-xs font-semibold uppercase tracking-[0.16em]">
-                    Store Hours
-                  </p>
-                  <div className="mt-2 flex items-center gap-2 text-cream-200/80 font-sans text-sm leading-relaxed">
-                    <ClockIcon />
-                    <span>Saturday &amp; Sunday: {defaultHours.weekend}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
         )}
+        <VisitInfo />
       </div>
     </section>
   );
